@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Interview Copilot — Phase 1 POC</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Interview Copilot — Phase 1 POC</h1>
+      <p class="subtitle">
+        Validates the full pipeline: <code>mic + tab audio</code> →
+        <code>Deepgram nova-3</code> → <code>trigger</code> →
+        <code>OpenAI streaming answer</code>.
+      </p>
+    </header>
+
+    <section class="controls">
+      <button id="btn-start" type="button">Start session</button>
+      <button id="btn-stop" type="button" disabled>Stop session</button>
+      <button id="btn-trigger" type="button" disabled>Manual trigger</button>
+      <span id="status" class="status idle">idle</span>
+    </section>
+
+    <main class="panes">
+      <article class="pane">
+        <h2>
+          <span class="dot dot-tab"></span>
+          Interviewer (tab audio)
+        </h2>
+        <div id="transcript-tab" class="transcript" aria-live="polite"></div>
+      </article>
+
+      <article class="pane">
+        <h2>
+          <span class="dot dot-mic"></span>
+          You (microphone)
+        </h2>
+        <div id="transcript-mic" class="transcript" aria-live="polite"></div>
+      </article>
+
+      <article class="pane pane-answer">
+        <h2>Copilot answer</h2>
+        <div id="answer" class="answer" aria-live="polite">
+          <p class="placeholder">
+            Waiting for an interviewer question. Click "Manual trigger" to force
+            an answer on the latest interviewer transcript.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p class="footer-note">
+        Dev-only build. API keys ship to the browser via Vite env. Do not host
+        publicly.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

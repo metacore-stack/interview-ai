@@ -1,0 +1,23 @@
+{
+  "name": "interview-copilot",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Real-time meeting copilot — monorepo root",
+  "packageManager": "pnpm@10.26.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:poc": "pnpm --filter @ic/poc dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r exec rm -rf dist node_modules .turbo"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
